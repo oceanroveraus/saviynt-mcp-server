@@ -35,7 +35,7 @@ The `Authorization` must have `Bearer` followed by `Token`.
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def fetch_user_security_questions(username: Optional[Any] = "johndoe", extra: Optional[dict] = None) -> dict:
+async def fetch_user_security_questions(username: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API can be used to fetch the security questions selected by user during registration
 
@@ -61,7 +61,7 @@ OR
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def validate_user_security_answers(propertytosearch: Optional[Any] = "email", email: Optional[Any] = "john.doe@saviynt.com", answers: Optional[Any] = [{'question': 'What is your first Pet name?', 'answer': 'kitty'}, {'question': 'What is your favorite food?', 'answer': 'food'}], extra: Optional[dict] = None) -> dict:
+async def validate_user_security_answers(propertytosearch: Optional[Any] = None, email: Optional[Any] = None, answers: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API is used to validate the security answers of user with answers entered during registration
 
@@ -89,7 +89,7 @@ Mandatory params:
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def create_security_questions(updateuser: Optional[Any] = "awsadmin", question: Optional[Any] = "what is your employeeid?", description: Optional[Any] = "desc....api", questionorder: Optional[Any] = "3", answerrequired: Optional[Any] = "true", answereditable: Optional[Any] = "false", defaultvalue: Optional[Any] = "sav123", endpointfield: Optional[Any] = "customproperty29", section: Optional[Any] = "Application Type", answertype: Optional[Any] = "radio", extra: Optional[dict] = None) -> dict:
+async def create_security_questions(updateuser: Optional[Any] = None, question: Optional[Any] = None, description: Optional[Any] = None, questionorder: Optional[Any] = None, answerrequired: Optional[Any] = None, answereditable: Optional[Any] = None, defaultvalue: Optional[Any] = None, endpointfield: Optional[Any] = None, section: Optional[Any] = None, answertype: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API is used to create security questions in Saviynt.
 
@@ -132,7 +132,7 @@ Optional Params:
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def create_password_policy(policyname: Optional[Any] = "ApplicationPolicyAD", description: Optional[Any] = "desc", scope: Optional[Any] = "APPLICATION", regex: Optional[Any] = "^[a-zA-Z0-9]{6,14}$", maxrepetedcharacters: Optional[Any] = "1", minimumnumericcharacters: Optional[Any] = "2", minimumspecialcharacter: Optional[Any] = "3", minimumalphanumericcharacters: Optional[Any] = "4", minimumuniquecharacters: Optional[Any] = "5", minimumalphabetcharacters: Optional[Any] = "6", minimumuppercasecharacters: Optional[Any] = "7", minimumlowercasecharacters: Optional[Any] = "8", extra: Optional[dict] = None) -> dict:
+async def create_password_policy(policyname: Optional[Any] = None, description: Optional[Any] = None, scope: Optional[Any] = None, regex: Optional[Any] = None, maxrepetedcharacters: Optional[Any] = None, minimumnumericcharacters: Optional[Any] = None, minimumspecialcharacter: Optional[Any] = None, minimumalphanumericcharacters: Optional[Any] = None, minimumuniquecharacters: Optional[Any] = None, minimumalphabetcharacters: Optional[Any] = None, minimumuppercasecharacters: Optional[Any] = None, minimumlowercasecharacters: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API creates a password policy for your organization.
 

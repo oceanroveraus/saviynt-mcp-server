@@ -16,16 +16,16 @@ mcp = FastMCP("saviynt-identity_administration")
 
 @mcp.tool()
 async def create_user(
-    username: Optional[Any] = "johndoe",
-    firstname: Optional[Any] = "myfirstname",
-    startdate: Optional[Any] = "10-18-2018",
-    enddate: Optional[Any] = "10-11-2019",
-    statuskey: Optional[Any] = "1",
-    passwordexpired: Optional[Any] = "true",
-    enabled: Optional[Any] = "true",
-    accountexpired: Optional[Any] = "true",
-    accountlocked: Optional[Any] = "false",
-    allowpastdate: Optional[Any] = "true",
+    username: Optional[Any] = None,
+    firstname: Optional[Any] = None,
+    startdate: Optional[Any] = None,
+    enddate: Optional[Any] = None,
+    statuskey: Optional[Any] = None,
+    passwordexpired: Optional[Any] = None,
+    enabled: Optional[Any] = None,
+    accountexpired: Optional[Any] = None,
+    accountlocked: Optional[Any] = None,
+    allowpastdate: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -77,17 +77,17 @@ async def create_user(
 
 @mcp.tool()
 async def update_user(
-    propertytosearch: Optional[Any] = "lastname",
-    firstname: Optional[Any] = "John",
-    preferedfirstname: Optional[Any] = "RoboID111111",
-    lastname: Optional[Any] = "Chipchase",
-    middlename: Optional[Any] = "kumar",
-    email: Optional[Any] = "test@sav.com",
-    employeetype: Optional[Any] = "RobotID11111",
-    jobcodedesc: Optional[Any] = "QA",
-    manager: Optional[Any] = "admin",
-    statuskey: Optional[Any] = "1",
-    customproperty1: Optional[Any] = "customized value",
+    propertytosearch: Optional[Any] = None,
+    firstname: Optional[Any] = None,
+    preferedfirstname: Optional[Any] = None,
+    lastname: Optional[Any] = None,
+    middlename: Optional[Any] = None,
+    email: Optional[Any] = None,
+    employeetype: Optional[Any] = None,
+    jobcodedesc: Optional[Any] = None,
+    manager: Optional[Any] = None,
+    statuskey: Optional[Any] = None,
+    customproperty1: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -167,11 +167,11 @@ async def bulk_upload_users(extra: Optional[dict] = None) -> dict:
 
 @mcp.tool()
 async def process_rules(
-    jobidstoprocess: Optional[Any] = "0",
-    runzerodayrules: Optional[Any] = "true",
-    totaljobstorun: Optional[Any] = "2",
-    fetchroles: Optional[Any] = "true",
-    batchidentifier: Optional[Any] = "1607981747665",
+    jobidstoprocess: Optional[Any] = None,
+    runzerodayrules: Optional[Any] = None,
+    totaljobstorun: Optional[Any] = None,
+    fetchroles: Optional[Any] = None,
+    batchidentifier: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -213,8 +213,8 @@ async def process_rules(
 
 @mcp.tool()
 async def get_user_details(
-    filtercriteria: Optional[Any] = {"username": "weiz"},
-    showsecurityanswers: Optional[Any] = "1",
+    filtercriteria: Optional[Any] = None,
+    showsecurityanswers: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -361,16 +361,16 @@ async def get_access_details_for_user(extra: Optional[dict] = None) -> dict:
 
 @mcp.tool()
 async def get_flat_response_entitlement_details_for_user(
-    username: Optional[Any] = "245947",
-    entitlementtype: Optional[Any] = "AWSPolicy",
-    entitlement_value: Optional[Any] = "arn:aws:iam::661222050851:policy/CrossPolicy2",
-    endpoint: Optional[Any] = "AWS",
-    accountquery: Optional[Any] = "account.name like '%245947%'",
-    userquery: Optional[Any] = "user.username like '%245947%'",
-    offset: Optional[Any] = "0",
-    max: Optional[Any] = "1",
-    entquery: Optional[Any] = "ent.entitlement_value like '%arn:aws:iam::%'",
-    accentquery: Optional[Any] = "accEnt.updatedate > '2000-11-07 00:00:00'",
+    username: Optional[Any] = None,
+    entitlementtype: Optional[Any] = None,
+    entitlement_value: Optional[Any] = None,
+    endpoint: Optional[Any] = None,
+    accountquery: Optional[Any] = None,
+    userquery: Optional[Any] = None,
+    offset: Optional[Any] = None,
+    max: Optional[Any] = None,
+    entquery: Optional[Any] = None,
+    accentquery: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -418,14 +418,14 @@ async def get_flat_response_entitlement_details_for_user(
 
 @mcp.tool()
 async def get_flat_response_role_details_for_user(
-    username: Optional[Any] = "U020966",
-    userquery: Optional[Any] = "user.id='27'",
-    rolequery: Optional[Any] = "role.role_name like '%Content Administrator%'",
-    roleuseraccquery: Optional[Any] = "roleUserAcc.updatedate > '2000-09-17 00:00:00'",
-    rolename: Optional[Any] = "Content Administrator:661222050851",
-    max: Optional[Any] = "1",
-    offset: Optional[Any] = "0",
-    roletype: Optional[Any] = "FIREFIGHTER",
+    username: Optional[Any] = None,
+    userquery: Optional[Any] = None,
+    rolequery: Optional[Any] = None,
+    roleuseraccquery: Optional[Any] = None,
+    rolename: Optional[Any] = None,
+    max: Optional[Any] = None,
+    offset: Optional[Any] = None,
+    roletype: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -499,11 +499,11 @@ async def authenticate_user(extra: Optional[dict] = None) -> dict:
 
 @mcp.tool()
 async def validate_user_data(
-    username: Optional[Any] = "jdoe",
-    firstname: Optional[Any] = "John",
-    lastname: Optional[Any] = "Doe1",
-    ecp1: Optional[Any] = "test1",
-    hcp1: Optional[Any] = "test2",
+    username: Optional[Any] = None,
+    firstname: Optional[Any] = None,
+    lastname: Optional[Any] = None,
+    ecp1: Optional[Any] = None,
+    hcp1: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -635,12 +635,8 @@ async def pii_remove_image(extra: Optional[dict] = None) -> dict:
 
 @mcp.tool()
 async def get_account_details(
-    accountquery: Optional[Any] = "acc.status='1'",
-    advsearchcriteria: Optional[Any] = {
-        "status": "ACTIVE",
-        "name": "svc*",
-        "accountowner": [{"type": "user", "value": "admin", "rank": "1"}],
-    },
+    accountquery: Optional[Any] = None,
+    advsearchcriteria: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -708,18 +704,18 @@ async def export_account(extra: Optional[dict] = None) -> dict:
 
 @mcp.tool()
 async def create_account(
-    securitysystem: Optional[Any] = "System1",
-    endpoint: Optional[Any] = "System1",
-    name: Optional[Any] = "johnWS",
-    username: Optional[Any] = "johndoe",
-    requestor: Optional[Any] = "admin",
-    accountowner: Optional[Any] = [{"type": "user", "value": "dbailey", "rank": "1"}],
-    description: Optional[Any] = "test",
-    displayname: Optional[Any] = "testaccc",
-    comments: Optional[Any] = "10282",
-    accountid: Optional[Any] = "123",
-    customproperty1: Optional[Any] = "1212",
-    customproperty30: Optional[Any] = "1212",
+    securitysystem: Optional[Any] = None,
+    endpoint: Optional[Any] = None,
+    name: Optional[Any] = None,
+    username: Optional[Any] = None,
+    requestor: Optional[Any] = None,
+    accountowner: Optional[Any] = None,
+    description: Optional[Any] = None,
+    displayname: Optional[Any] = None,
+    comments: Optional[Any] = None,
+    accountid: Optional[Any] = None,
+    customproperty1: Optional[Any] = None,
+    customproperty30: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -773,16 +769,13 @@ async def create_account(
 
 @mcp.tool()
 async def update_account(
-    securitysystem: Optional[Any] = "System1",
-    endpoint: Optional[Any] = "System1",
-    name: Optional[Any] = "johnWS",
-    customproperty1: Optional[Any] = "cp1",
-    description: Optional[Any] = "desc",
-    status: Optional[Any] = "1",
-    accountowner: Optional[Any] = [
-        {"type": "user", "value": "dbailey", "rank": "1", "action": "remove"},
-        {"type": "user", "value": "acook", "rank": "1", "action": "add"},
-    ],
+    securitysystem: Optional[Any] = None,
+    endpoint: Optional[Any] = None,
+    name: Optional[Any] = None,
+    customproperty1: Optional[Any] = None,
+    description: Optional[Any] = None,
+    status: Optional[Any] = None,
+    accountowner: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -830,10 +823,10 @@ async def update_account(
 
 @mcp.tool()
 async def assign_account_to_user(
-    securitysystem: Optional[Any] = "System1",
-    endpoint: Optional[Any] = "System1",
-    accountname: Optional[Any] = "johnWS",
-    username: Optional[Any] = "johndoe",
+    securitysystem: Optional[Any] = None,
+    endpoint: Optional[Any] = None,
+    accountname: Optional[Any] = None,
+    username: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -869,11 +862,11 @@ async def assign_account_to_user(
 
 @mcp.tool()
 async def assign_entitlement_to_account(
-    securitysystem: Optional[Any] = "System1",
-    endpoint: Optional[Any] = "System1",
-    accountname: Optional[Any] = "johnWS",
-    entitlementtype: Optional[Any] = "Access",
-    entitlementvalue: Optional[Any] = "Entitlement1",
+    securitysystem: Optional[Any] = None,
+    endpoint: Optional[Any] = None,
+    accountname: Optional[Any] = None,
+    entitlementtype: Optional[Any] = None,
+    entitlementvalue: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -911,11 +904,11 @@ async def assign_entitlement_to_account(
 
 @mcp.tool()
 async def remove_entitlement_from_account(
-    securitysystem: Optional[Any] = "System1",
-    endpoint: Optional[Any] = "System1",
-    accountname: Optional[Any] = "johnWS",
-    entitlementtype: Optional[Any] = "Access",
-    entitlementvalue: Optional[Any] = "Entitlement1",
+    securitysystem: Optional[Any] = None,
+    endpoint: Optional[Any] = None,
+    accountname: Optional[Any] = None,
+    entitlementtype: Optional[Any] = None,
+    entitlementvalue: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -953,26 +946,10 @@ async def remove_entitlement_from_account(
 
 @mcp.tool()
 async def create_privilege(
-    securitysystem: Optional[Any] = "gcpshruti",
-    endpoint: Optional[Any] = "gcpshruti",
-    entitlementtype: Optional[Any] = "Groups",
-    privilege: Optional[Any] = {
-        "attributename": "att68",
-        "attributetype": "PASSWORD",
-        "orderindex": "2",
-        "defaultvalue": "erfg",
-        "attributeconfig": "user-based",
-        "label": "assadsd",
-        "attributegroup": "",
-        "parentattribute": "",
-        "childaction": "fghj",
-        "description": "fghjk",
-        "required": True,
-        "requestable": True,
-        "hideoncreate": True,
-        "hideonupdate": False,
-        "actionstring": "ghjkfghj",
-    },
+    securitysystem: Optional[Any] = None,
+    endpoint: Optional[Any] = None,
+    entitlementtype: Optional[Any] = None,
+    privilege: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -1049,10 +1026,10 @@ async def update_privilege(extra: Optional[dict] = None) -> dict:
 
 @mcp.tool()
 async def delete_privilege(
-    securitysystem: Optional[Any] = "System1",
-    endpoint: Optional[Any] = "System1",
-    entitlementtype: Optional[Any] = "enttype1",
-    privilege: Optional[Any] = "attr1",
+    securitysystem: Optional[Any] = None,
+    endpoint: Optional[Any] = None,
+    entitlementtype: Optional[Any] = None,
+    privilege: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -1091,11 +1068,11 @@ async def delete_privilege(
 
 @mcp.tool()
 async def get_entitlements(
-    username: Optional[Any] = "jasorodriguez",
-    endpoint: Optional[Any] = "AWS",
-    entquery: Optional[Any] = "ent.entitlement_value like '%i-03d58cd60fa90b9a9%'",
-    entownerwithrank: Optional[Any] = "true",
-    returnentitlementmap: Optional[Any] = "true",
+    username: Optional[Any] = None,
+    endpoint: Optional[Any] = None,
+    entquery: Optional[Any] = None,
+    entownerwithrank: Optional[Any] = None,
+    returnentitlementmap: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -1137,11 +1114,11 @@ async def get_entitlements(
 
 @mcp.tool()
 async def get_entitlements_copy(
-    username: Optional[Any] = "jasorodriguez",
-    endpoint: Optional[Any] = "AWS",
-    entquery: Optional[Any] = "ent.entitlement_value like '%i-03d58cd60fa90b9a9%'",
-    entownerwithrank: Optional[Any] = "true",
-    returnentitlementmap: Optional[Any] = "true",
+    username: Optional[Any] = None,
+    endpoint: Optional[Any] = None,
+    entquery: Optional[Any] = None,
+    entownerwithrank: Optional[Any] = None,
+    returnentitlementmap: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -1183,23 +1160,18 @@ async def get_entitlements_copy(
 
 @mcp.tool()
 async def get_child_entitlements(
-    endpointkey: Optional[Any] = "1",
-    endpointname: Optional[Any] = "AWS",
-    entitlementtypekey: Optional[Any] = "54",
-    entitlementtypename: Optional[Any] = "AWSSecurityGroup",
-    parententitlementvalue: Optional[Any] = "sg-0303987b",
-    parententitlementvaluekey: Optional[Any] = "189260",
-    entquery: Optional[Any] = "pev.status = 1",
-    childentquery: Optional[Any] = "cev.customproperty3 = '25' ",
-    entitlements2query: Optional[Any] = "e2.jobId is not null",
-    responsefields: Optional[Any] = [
-        "description",
-        "customproperty1",
-        "customproperty3",
-        "displayname",
-    ],
-    max: Optional[Any] = "5",
-    offset: Optional[Any] = "0",
+    endpointkey: Optional[Any] = None,
+    endpointname: Optional[Any] = None,
+    entitlementtypekey: Optional[Any] = None,
+    entitlementtypename: Optional[Any] = None,
+    parententitlementvalue: Optional[Any] = None,
+    parententitlementvaluekey: Optional[Any] = None,
+    entquery: Optional[Any] = None,
+    childentquery: Optional[Any] = None,
+    entitlements2query: Optional[Any] = None,
+    responsefields: Optional[Any] = None,
+    max: Optional[Any] = None,
+    offset: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -1255,10 +1227,10 @@ async def get_child_entitlements(
 
 @mcp.tool()
 async def createupdate_entitlement(
-    endpoint: Optional[Any] = "Workday",
-    entitlementtype: Optional[Any] = "Security-Groups",
-    entitlement_value: Optional[Any] = "Accounts Receivable Specialist (Unconstrained)",
-    status: Optional[Any] = 1,
+    endpoint: Optional[Any] = None,
+    entitlementtype: Optional[Any] = None,
+    entitlement_value: Optional[Any] = None,
+    status: Optional[Any] = None,
     updatedentitlement_value: Optional[
         Any
     ] = "Accounts Receivable Specialist (Unconstrained) Test",
@@ -1301,9 +1273,9 @@ async def createupdate_entitlement(
 
 @mcp.tool()
 async def get_entitlement_values_for_endpoint(
-    endpoint: Optional[Any] = "Workday",
-    entitlementtype: Optional[Any] = "Security-Groups",
-    entownerwithrank: Optional[Any] = "true",
+    endpoint: Optional[Any] = None,
+    entitlementtype: Optional[Any] = None,
+    entownerwithrank: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -1378,17 +1350,11 @@ async def get_list_of_privileges_for_entitlement_type(
 
 @mcp.tool()
 async def remove_entitlement_from_role(
-    requestor: Optional[Any] = "awsadmin",
-    rolename: Optional[Any] = "Lambda_CreateAlarm",
-    rolekey: Optional[Any] = "115",
-    comments: Optional[Any] = "removed using API",
-    entitlements: Optional[Any] = [
-        {
-            "entitlementvalue": "FIXED_ASSET_INQUIRY_TECH_IN",
-            "entitlementtype": "OEBS-Responsibility",
-            "endpoint": "Oracle",
-        }
-    ],
+    requestor: Optional[Any] = None,
+    rolename: Optional[Any] = None,
+    rolekey: Optional[Any] = None,
+    comments: Optional[Any] = None,
+    entitlements: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -1432,8 +1398,8 @@ async def remove_entitlement_from_role(
 
 @mcp.tool()
 async def add_role(
-    username: Optional[Any] = "johndoe",
-    rolename: Optional[Any] = "Fire Fighter",
+    username: Optional[Any] = None,
+    rolename: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -1550,8 +1516,8 @@ async def get_firefighter_role_details(extra: Optional[dict] = None) -> dict:
 
 @mcp.tool()
 async def remove_role(
-    username: Optional[Any] = "johndoe",
-    rolename: Optional[Any] = "RoleTest",
+    username: Optional[Any] = None,
+    rolename: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -1588,18 +1554,18 @@ async def remove_role(
 
 @mcp.tool()
 async def create_endpoint(
-    endpointname: Optional[Any] = "Create-an-endpoint",
-    displayname: Optional[Any] = "new-endpoint",
-    securitysystem: Optional[Any] = "connectiontest",
-    description: Optional[Any] = "Create endpoint from API",
-    ownertype: Optional[Any] = "User",
-    owner: Optional[Any] = "admin",
-    resourceownertype: Optional[Any] = "Usergroup",
-    accessquery: Optional[Any] = "access qry",
-    enablecopyaccess: Optional[Any] = "false",
-    disablenewaccountrequestifaccountexists: Optional[Any] = "false",
-    disableremoveaccount: Optional[Any] = "false",
-    disablemodifyaccount: Optional[Any] = "true",
+    endpointname: Optional[Any] = None,
+    displayname: Optional[Any] = None,
+    securitysystem: Optional[Any] = None,
+    description: Optional[Any] = None,
+    ownertype: Optional[Any] = None,
+    owner: Optional[Any] = None,
+    resourceownertype: Optional[Any] = None,
+    accessquery: Optional[Any] = None,
+    enablecopyaccess: Optional[Any] = None,
+    disablenewaccountrequestifaccountexists: Optional[Any] = None,
+    disableremoveaccount: Optional[Any] = None,
+    disablemodifyaccount: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -1685,10 +1651,7 @@ async def update_endpoint(extra: Optional[dict] = None) -> dict:
 
 @mcp.tool()
 async def get_list_of_endpoints(
-    filtercriteria: Optional[Any] = {
-        "customproperty1": "1",
-        "displayName": "Access Manager",
-    },
+    filtercriteria: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -1728,11 +1691,11 @@ async def get_list_of_endpoints(
 
 @mcp.tool()
 async def create_entitlement_type(
-    entitlementname: Optional[Any] = "testEnt8",
-    endpointname: Optional[Any] = "Endpoint1",
-    entitlementdescription: Optional[Any] = "entitlementdescription",
-    workflow: Optional[Any] = "SampleManagerApproval",
-    customproperty1: Optional[Any] = "cp1",
+    entitlementname: Optional[Any] = None,
+    endpointname: Optional[Any] = None,
+    entitlementdescription: Optional[Any] = None,
+    workflow: Optional[Any] = None,
+    customproperty1: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -1781,25 +1744,20 @@ async def create_entitlement_type(
 
 @mcp.tool()
 async def update_entitlement_type(
-    entitlementname: Optional[Any] = "testEnt81",
-    endpointname: Optional[Any] = "AD Test",
-    entitlementdescription: Optional[Any] = "entitlementdescription",
-    workflow: Optional[Any] = "SampleManagerApproval",
-    customproperty1: Optional[Any] = "cp1",
-    customproperty9: Optional[Any] = "cp9",
-    availablequeryserviceaccount: Optional[Any] = "test qry",
-    selectedqueryserviceaccount: Optional[Any] = "service acc qry",
+    entitlementname: Optional[Any] = None,
+    endpointname: Optional[Any] = None,
+    entitlementdescription: Optional[Any] = None,
+    workflow: Optional[Any] = None,
+    customproperty1: Optional[Any] = None,
+    customproperty9: Optional[Any] = None,
+    availablequeryserviceaccount: Optional[Any] = None,
+    selectedqueryserviceaccount: Optional[Any] = None,
     arsrequestableentitlementquery: Optional[
         Any
     ] = "ev.status=1 and ev.customproperty1='TRUE'",
-    arsselectedentitlementquery: Optional[Any] = "testsel",
-    createtaskaction: Optional[Any] = [
-        "noAction",
-        "removeTaskForExistingEntitlements",
-        "bhav",
-        "enableRollback",
-    ],
-    requestdatesconfjson: Optional[Any] = "test date",
+    arsselectedentitlementquery: Optional[Any] = None,
+    createtaskaction: Optional[Any] = None,
+    requestdatesconfjson: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -1908,29 +1866,10 @@ async def get_list_of_entitlement_types(
 
 @mcp.tool()
 async def create_dynamic_attribute(
-    securitysystem: Optional[Any] = "System_Name",
-    endpoint: Optional[Any] = "OrgEndpoint",
-    username: Optional[Any] = "admin",
-    dynamicattributes: Optional[Any] = [
-        {
-            "accountscolumn": "customproperty1",
-            "hideoncreate": "false",
-            "attributegroup": "",
-            "orderindex": "",
-            "requesttype": "SERVICE ACCOUNT",
-            "actionstring": "",
-            "editable": "true",
-            "attributename": "Request List",
-            "attributelable": "##SavBoldStart##Request List##SavBoldEnd##",
-            "hideonupdate": "false",
-            "actiontoperformwhenparentattributechanges": "",
-            "required": "false",
-            "attributetype": "BOOLEAN",
-            "regex": "",
-            "showonchild": "false",
-            "descriptionascsv": "",
-        }
-    ],
+    securitysystem: Optional[Any] = None,
+    endpoint: Optional[Any] = None,
+    username: Optional[Any] = None,
+    dynamicattributes: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -1978,35 +1917,10 @@ async def create_dynamic_attribute(
 
 @mcp.tool()
 async def update_dynamic_attribute(
-    securitysystem: Optional[Any] = "System1",
-    endpoint: Optional[Any] = "System1",
-    updateuser: Optional[Any] = "admin",
-    dynamicattributes: Optional[Any] = [
-        {
-            "hideoncreate": "true",
-            "requesttype": "account",
-            "editable": "true",
-            "attributename": "attribute1",
-            "hideonupdate": "true",
-            "actiontoperformwhenparentattributechanges": "",
-            "required": "false",
-            "attributetype": "BOOLEAN",
-            "showonchild": "false",
-            "descriptionascsv": "files",
-        },
-        {
-            "hideoncreate": "true",
-            "requesttype": "account",
-            "editable": "true",
-            "attributename": "attribute2",
-            "hideonupdate": "true",
-            "actiontoperformwhenparentattributechanges": "",
-            "required": "false",
-            "attributetype": "BOOLEAN",
-            "showonchild": "false",
-            "descriptionascsv": "files",
-        },
-    ],
+    securitysystem: Optional[Any] = None,
+    endpoint: Optional[Any] = None,
+    updateuser: Optional[Any] = None,
+    dynamicattributes: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -2054,12 +1968,12 @@ async def update_dynamic_attribute(
 
 @mcp.tool()
 async def fetch_dynamic_attributes(
-    securitysystem: Optional[Any] = ["System1"],
-    endpoint: Optional[Any] = ["System1"],
-    dynamicattributes: Optional[Any] = ["parent", "child"],
-    offset: Optional[Any] = "0",
-    max: Optional[Any] = "2",
-    requesttype: Optional[Any] = ["ACCOUNT"],
+    securitysystem: Optional[Any] = None,
+    endpoint: Optional[Any] = None,
+    dynamicattributes: Optional[Any] = None,
+    offset: Optional[Any] = None,
+    max: Optional[Any] = None,
+    requesttype: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -2111,10 +2025,10 @@ async def fetch_dynamic_attributes(
 
 @mcp.tool()
 async def delete_dynamic_attribute(
-    securitysystem: Optional[Any] = "System1",
-    endpoint: Optional[Any] = "System1",
-    updateuser: Optional[Any] = "admin",
-    dynamicattributes: Optional[Any] = ["air5", "attrname"],
+    securitysystem: Optional[Any] = None,
+    endpoint: Optional[Any] = None,
+    updateuser: Optional[Any] = None,
+    dynamicattributes: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -2197,18 +2111,18 @@ async def create_security_system(extra: Optional[dict] = None) -> dict:
 
 @mcp.tool()
 async def update_security_system(
-    systemname: Optional[Any] = "sys1",
-    displayname: Optional[Any] = "sys1Disp",
-    hostname: Optional[Any] = "https://test_test.test",
-    port: Optional[Any] = "1001",
-    accessaddworkflow: Optional[Any] = "SampleManagerApproval",
-    accessremoveworkflow: Optional[Any] = "SampleManagerApproval",
-    addserviceaccountworkflow: Optional[Any] = "SampleManagerApproval",
-    removeserviceaccountworkflow: Optional[Any] = "SampleManagerApproval",
+    systemname: Optional[Any] = None,
+    displayname: Optional[Any] = None,
+    hostname: Optional[Any] = None,
+    port: Optional[Any] = None,
+    accessaddworkflow: Optional[Any] = None,
+    accessremoveworkflow: Optional[Any] = None,
+    addserviceaccountworkflow: Optional[Any] = None,
+    removeserviceaccountworkflow: Optional[Any] = None,
     connectionparameters: Optional[Any] = '{"conn params":"test1"}',
-    automatedprovisioning: Optional[Any] = "true",
-    connectionname: Optional[Any] = "CN_DDF",
-    provisioningconnection: Optional[Any] = "SAP_HANA",
+    automatedprovisioning: Optional[Any] = None,
+    connectionname: Optional[Any] = None,
+    provisioningconnection: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -2293,7 +2207,7 @@ async def get_list_of_security_systems(
     `connectionType`
 
         Folder: 2.0 Identity Administration/Security Systems
-        Method: GET /ECM/{path}/getSecuritySystems
+        Method: GET /ECM/{path}/v5/getSecuritySystems
     """
     access_token = await get_token()
     payload: dict = {}
@@ -2312,7 +2226,7 @@ async def get_list_of_security_systems(
         query_params["connectionType"] = connectiontype
     async with httpx.AsyncClient(timeout=30) as client:
         resp = await client.get(
-            _url("/ECM/{path}/getSecuritySystems"),
+            _url("/ECM/{path}/v5/getSecuritySystems"),
             params=query_params,
             headers=_headers(access_token),
         )
@@ -2324,32 +2238,12 @@ async def get_list_of_security_systems(
 
 @mcp.tool()
 async def createupdate_usergroup(
-    usergroup: Optional[Any] = "testApi2",
-    user_groupdescription: Optional[Any] = "desc",
-    username: Optional[Any] = "admin",
-    users: Optional[Any] = [
-        {"username": "dbailey", "updateType": "ADD"},
-        {"username": "crichards", "updateType": "REMOVE"},
-    ],
-    entitlements: Optional[Any] = [
-        {
-            "endpoint": "ADTest",
-            "entitlement_type": "Role",
-            "entitlement_value": "Entitlement1",
-            "updateType": "ADD",
-        },
-        {
-            "endpoint": "ADTest",
-            "entitlement_type": "Role",
-            "entitlement_value": "Entitlement2",
-            "updateType": "REMOVE",
-        },
-    ],
-    owners: Optional[Any] = [
-        {"username": "glogan", "updateType": "ADD", "rank": "2"},
-        {"username": "lkrause", "updateType": "REMOVE"},
-        {"username": "mchapman", "updateType": "SETRANK", "rank": "2"},
-    ],
+    usergroup: Optional[Any] = None,
+    user_groupdescription: Optional[Any] = None,
+    username: Optional[Any] = None,
+    users: Optional[Any] = None,
+    entitlements: Optional[Any] = None,
+    owners: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -2432,8 +2326,8 @@ async def addremove_user_from_usergroup(extra: Optional[dict] = None) -> dict:
 
 @mcp.tool()
 async def delete_usergroup(
-    username: Optional[Any] = "smarquez",
-    usergroup: Optional[Any] = "testApi2",
+    username: Optional[Any] = None,
+    usergroup: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -2472,8 +2366,8 @@ async def delete_usergroup(
 
 @mcp.tool()
 async def get_list_of_usergroups(
-    usergroupname: Optional[Any] = "AdminGroup",
-    usergroupkey: Optional[Any] = "1",
+    usergroupname: Optional[Any] = None,
+    usergroupkey: Optional[Any] = None,
     systemname: Optional[Any] = None,
     offset: Optional[Any] = None,
     connectionname: Optional[Any] = None,
@@ -2528,31 +2422,18 @@ async def get_list_of_usergroups(
 
 @mcp.tool()
 async def create_organization(
-    organizationname: Optional[Any] = "TestOrg5",
-    username: Optional[Any] = "awsadmin",
-    primarycontact: Optional[Any] = "awsadmin",
-    comments: Optional[Any] = "comment",
-    status: Optional[Any] = "ACTIVE",
-    customproperty5: Optional[Any] = "cp5",
-    customproperty10: Optional[Any] = "cp10",
-    organizationtype: Optional[Any] = "request rules",
-    parentorganization: Optional[Any] = "Globex",
-    location: Optional[Any] = "los angeles",
-    endpoints: Optional[Any] = [
-        {
-            "endpointname": "Office365",
-            "cp1": "cp1",
-            "cp2": "cp2",
-            "cp3": "cp3",
-            "cp4": "cp4",
-            "cp5": "cp5",
-        },
-        {"endpointname": "Salesforce"},
-    ],
-    roles: Optional[Any] = [
-        {"rolename": "ADT_AdmitSuperv_MCL"},
-        {"rolename": "ADT_AdmitSuperv_MVH"},
-    ],
+    organizationname: Optional[Any] = None,
+    username: Optional[Any] = None,
+    primarycontact: Optional[Any] = None,
+    comments: Optional[Any] = None,
+    status: Optional[Any] = None,
+    customproperty5: Optional[Any] = None,
+    customproperty10: Optional[Any] = None,
+    organizationtype: Optional[Any] = None,
+    parentorganization: Optional[Any] = None,
+    location: Optional[Any] = None,
+    endpoints: Optional[Any] = None,
+    roles: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -2613,31 +2494,18 @@ async def create_organization(
 
 @mcp.tool()
 async def update_organization(
-    organizationname: Optional[Any] = "TestOrg5",
-    username: Optional[Any] = "awsadmin",
-    primarycontact: Optional[Any] = "awsadmin",
-    comments: Optional[Any] = "comment",
-    status: Optional[Any] = "ACTIVE",
-    customproperty5: Optional[Any] = "cp5",
-    customproperty10: Optional[Any] = "cp10",
-    organizationtype: Optional[Any] = "request rules",
-    parentorganization: Optional[Any] = "Globex",
-    location: Optional[Any] = "los angeles",
-    endpoints: Optional[Any] = [
-        {
-            "endpointname": "CyberArk",
-            "cp1": "cp1",
-            "cp2": "cp2",
-            "cp3": "cp3",
-            "cp4": "cp4",
-            "cp5": "cp5",
-            "updatetype": "add",
-        },
-        {"endpointname": "Salesforce", "updatetype": "remove"},
-    ],
-    roles: Optional[Any] = [
-        {"rolename": "ADT_AdmitSuperv_MVH", "updatetype": "remove"}
-    ],
+    organizationname: Optional[Any] = None,
+    username: Optional[Any] = None,
+    primarycontact: Optional[Any] = None,
+    comments: Optional[Any] = None,
+    status: Optional[Any] = None,
+    customproperty5: Optional[Any] = None,
+    customproperty10: Optional[Any] = None,
+    organizationtype: Optional[Any] = None,
+    parentorganization: Optional[Any] = None,
+    location: Optional[Any] = None,
+    endpoints: Optional[Any] = None,
+    roles: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -2698,13 +2566,8 @@ async def update_organization(
 
 @mcp.tool()
 async def update_organization_users(
-    organizationname: Optional[Any] = "myorg",
-    users: Optional[Any] = [
-        {"username": "jdoe", "updatetype": "remove"},
-        {"username": "smith", "updatetype": "add"},
-        {"username": "adduser3", "updatetype": "remove"},
-        {"username": "adduser4", "updatetype": "add"},
-    ],
+    organizationname: Optional[Any] = None,
+    users: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -2738,9 +2601,9 @@ async def update_organization_users(
 
 @mcp.tool()
 async def get_organization(
-    max: Optional[Any] = "2",
-    offset: Optional[Any] = "0",
-    orgquery: Optional[Any] = "c.organizationname like '%TestOrg5%'",
+    max: Optional[Any] = None,
+    offset: Optional[Any] = None,
+    orgquery: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -2781,8 +2644,8 @@ async def get_organization(
 
 @mcp.tool()
 async def delete_organization(
-    username: Optional[Any] = "admin",
-    organizationname: Optional[Any] = "testorg1",
+    username: Optional[Any] = None,
+    organizationname: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -2861,7 +2724,7 @@ async def get_connections_details(extra: Optional[dict] = None) -> dict:
     `connectiontype` or `connectionname`(if both are passed then connectio
 
         Folder: 2.0 Identity Administration/Connections
-        Method: POST /ECM/{path}/getConnectionDetails
+        Method: POST /ECM/{path}/v5/getConnectionDetails
     """
     access_token = await get_token()
     payload: dict = {}
@@ -2869,7 +2732,7 @@ async def get_connections_details(extra: Optional[dict] = None) -> dict:
         payload.update(extra)
     async with httpx.AsyncClient(timeout=30) as client:
         resp = await client.post(
-            _url("/ECM/{path}/getConnectionDetails"),
+            _url("/ECM/{path}/v5/getConnectionDetails"),
             json=payload,
             headers=_headers(access_token),
         )
@@ -2946,10 +2809,10 @@ async def get_users_associated_with_a_particular_sav_role(
 
 @mcp.tool()
 async def createdataset(
-    datasetname: Optional[Any] = "LatestCar",
-    displayname: Optional[Any] = "new BMW",
-    description: Optional[Any] = "Type",
-    attributeconfig: Optional[Any] = "carno, locationCode, city, state, country",
+    datasetname: Optional[Any] = None,
+    displayname: Optional[Any] = None,
+    description: Optional[Any] = None,
+    attributeconfig: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -3020,9 +2883,9 @@ async def getdatasetvalues(extra: Optional[dict] = None) -> dict:
 
 @mcp.tool()
 async def updatedatasetvalues(
-    datasetname: Optional[Any] = "Latest_Car",
-    locationcode: Optional[Any] = "10",
-    updateattributes: Optional[Any] = {"city": "ABC"},
+    datasetname: Optional[Any] = None,
+    locationcode: Optional[Any] = None,
+    updateattributes: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """
@@ -3122,10 +2985,10 @@ async def uploaddatasetcsv(extra: Optional[dict] = None) -> dict:
 
 @mcp.tool()
 async def updatedataset(
-    datasetname: Optional[Any] = "Latest_Car",
-    displayname: Optional[Any] = "daddy_ghgh_1",
-    description: Optional[Any] = "Type_kill",
-    datasetowner: Optional[Any] = "ARFCU1",
+    datasetname: Optional[Any] = None,
+    displayname: Optional[Any] = None,
+    description: Optional[Any] = None,
+    datasetowner: Optional[Any] = None,
     extra: Optional[dict] = None,
 ) -> dict:
     """

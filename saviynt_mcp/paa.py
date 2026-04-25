@@ -11,7 +11,7 @@ from saviynt_mcp.auth import get_token, _url, _headers
 mcp = FastMCP("saviynt-paa")
 
 @mcp.tool()
-async def get_access_recommendations(userkey: Optional[Any] = "2444562", endpointkey: Optional[Any] = "201", entitlementtypekey: Optional[Any] = "101", entitlement_valuekey: Optional[Any] = "102", max: Optional[Any] = "100", offset: Optional[Any] = "0", extra: Optional[dict] = None) -> dict:
+async def get_access_recommendations(userkey: Optional[Any] = None, endpointkey: Optional[Any] = None, entitlementtypekey: Optional[Any] = None, entitlement_valuekey: Optional[Any] = None, max: Optional[Any] = None, offset: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API provides the count and details of all the recommended entitlements associated with that entitlement type and displays relevance scores to requestors while requesting access.
 

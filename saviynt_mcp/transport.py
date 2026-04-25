@@ -11,7 +11,7 @@ from saviynt_mcp.auth import get_token, _url, _headers
 mcp = FastMCP("saviynt-transport")
 
 @mcp.tool()
-async def export_package(updateuser: Optional[Any] = "admin", transportowner: Optional[Any] = "true", transportmembers: Optional[Any] = "true", exportonline: Optional[Any] = "false", exportpath: Optional[Any] = "/saviynt_shared/testexport/transportPackage", objectstoexport: Optional[Any] = {'savRoles': ['ROLE_ADMIN'], 'emailTemplate': ['Account Password Expiry Email', 'Entitlement Expiry Email']}, businessjustification: Optional[Any] = "justified...", extra: Optional[dict] = None) -> dict:
+async def export_package(updateuser: Optional[Any] = None, transportowner: Optional[Any] = None, transportmembers: Optional[Any] = None, exportonline: Optional[Any] = None, exportpath: Optional[Any] = None, objectstoexport: Optional[Any] = None, businessjustification: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API creates a compressed file containing objects specified for T2P migration.
 
@@ -43,7 +43,7 @@ Mandatory params:
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def import_package(updateuser: Optional[Any] = "admin", packagetoimport: Optional[Any] = "/saviynt_shared/testexport/transportPackage/transport_admin_2023-01-13_10-19-11(UTC).zip", businessjustification: Optional[Any] = "test", extra: Optional[dict] = None) -> dict:
+async def import_package(updateuser: Optional[Any] = None, packagetoimport: Optional[Any] = None, businessjustification: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API imports a compressed file containing objects specified for T2P migration.
 
@@ -71,7 +71,7 @@ Mandatory params:
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def transport_status(operation: Optional[Any] = "export", filename: Optional[Any] = "transport_admin_2023-01-13_13-27-43(UTC).zip", extra: Optional[dict] = None) -> dict:
+async def transport_status(operation: Optional[Any] = None, filename: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API obtains the status of the transport request (import, export, or transfer), and helps in confirming whether the transport was completed successfully or failed.
 

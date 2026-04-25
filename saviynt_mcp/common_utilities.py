@@ -63,7 +63,7 @@ Mandatory params:
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def delete_trigger(triggername: Optional[Any] = "TCAPI", jobname: Optional[Any] = "TriggerChainJob", jobgroup: Optional[Any] = "utility", extra: Optional[dict] = None) -> dict:
+async def delete_trigger(triggername: Optional[Any] = None, jobname: Optional[Any] = None, jobgroup: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API call can be used to delete a trigger for a particular "jobgroup" in SSM.
 
@@ -115,7 +115,7 @@ Case 1: When you configure
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def fetch_job_metadata(jobname: Optional[Any] = "TestConnectionsJob", triggername: Optional[Any] = "testconn", jobstartdate: Optional[Any] = "2020-01-17 07:57:34", extra: Optional[dict] = None) -> dict:
+async def fetch_job_metadata(jobname: Optional[Any] = None, triggername: Optional[Any] = None, jobstartdate: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API call return job metadata for the last run of a job in SSM.
 
@@ -165,7 +165,7 @@ async def createtrigger(extra: Optional[dict] = None) -> dict:
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def resumepausejobs(action: Optional[Any] = "RESUME", triggername: Optional[Any] = "GDPR", jobname: Optional[Any] = "ArchiveJob,TriggerChainJob", extra: Optional[dict] = None) -> dict:
+async def resumepausejobs(action: Optional[Any] = None, triggername: Optional[Any] = None, jobname: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     Starting with Release v23.10, the resumePauseJobs API enables you to pause jobs based on their job type and job name.
 

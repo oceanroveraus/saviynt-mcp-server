@@ -11,7 +11,7 @@ from saviynt_mcp.auth import get_token, _url, _headers
 mcp = FastMCP("saviynt-delegated_administration")
 
 @mcp.tool()
-async def get_delegate_user_list(parentusername: Optional[Any] = "acook", searchcriteria: Optional[Any] = "d*", max: Optional[Any] = "2", extra: Optional[dict] = None) -> dict:
+async def get_delegate_user_list(parentusername: Optional[Any] = None, searchcriteria: Optional[Any] = None, max: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API returns list of users that are allowed to be added as delegate for a parentuser in SSM.
 
@@ -41,7 +41,7 @@ Opti
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def create_delegate(username: Optional[Any] = "admin", name: Optional[Any] = "delegatetest", delegateusername: Optional[Any] = "dbailey", delegatestartdate: Optional[Any] = "10142018", delegateenddate: Optional[Any] = "08182019", parentusername: Optional[Any] = "acook", description: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
+async def create_delegate(username: Optional[Any] = None, name: Optional[Any] = None, delegateusername: Optional[Any] = None, delegatestartdate: Optional[Any] = None, delegateenddate: Optional[Any] = None, parentusername: Optional[Any] = None, description: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This method creates a new delegate for a parent User. The input parameters of this method contains the details of the Parent User as well as the one to whom the Delegation is carried out.
 
@@ -69,7 +69,7 @@ The `Author
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def fetch_existing_delegates_list(username: Optional[Any] = "acook", status: Optional[Any] = "ACTIVE", max: Optional[Any] = "2", extra: Optional[dict] = None) -> dict:
+async def fetch_existing_delegates_list(username: Optional[Any] = None, status: Optional[Any] = None, max: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API is used to retrieve the list of existing delegates and their details.
 If any optional parameter is not specified then only active delegates are displayed.
@@ -94,7 +94,7 @@ The `Authorization` must have `Bear
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def edit_delegate(username: Optional[Any] = "admin", key: Optional[Any] = "27", name: Optional[Any] = "delegatetest", delegateusername: Optional[Any] = "acook", parentusername: Optional[Any] = "dbailey", delegatestartdate: Optional[Any] = "09142018", delegateenddate: Optional[Any] = "10122018", description: Optional[Any] = "test", extra: Optional[dict] = None) -> dict:
+async def edit_delegate(username: Optional[Any] = None, key: Optional[Any] = None, name: Optional[Any] = None, delegateusername: Optional[Any] = None, parentusername: Optional[Any] = None, delegatestartdate: Optional[Any] = None, delegateenddate: Optional[Any] = None, description: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This method is used to edit a specific delegate. The input parameters of this method contain the details of the Parent User as well as the one to whom the Delegation is carried out.
 
@@ -123,7 +123,7 @@ The `Authorizatio
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def delete_delegate(username: Optional[Any] = "admin", key: Optional[Any] = "27", extra: Optional[dict] = None) -> dict:
+async def delete_delegate(username: Optional[Any] = None, key: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API is used to delete a specific delegate. 
 

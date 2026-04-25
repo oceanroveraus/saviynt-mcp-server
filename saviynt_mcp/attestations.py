@@ -61,7 +61,7 @@ Mandatory params:
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def certify_usermanager_requests(verifications: Optional[Any] = [{'id': '13', 'employee': 'dbailey', 'verifier': 'admin', 'action': 'DOESNOTWORKFORME'}], extra: Optional[dict] = None) -> dict:
+async def certify_usermanager_requests(verifications: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API can be used to certify users employment status for user manager attestation.
 
@@ -111,7 +111,7 @@ Mandato
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def approve_reject_attestation_account_details(attid: Optional[Any] = "12", verifier: Optional[Any] = "admin", users: Optional[Any] = [{'userattkey': '141679', 'certified': 'WORKSFORME'}], accounts: Optional[Any] = [{'accattkey': '3', 'userattkey': '141679', 'certified': 'Yes'}], entitlements: Optional[Any] = [{'accattkey': '3', 'userattkey': '141679', 'certified': 'Yes', 'entattkey': '67'}], comments: Optional[Any] = "att comment", extra: Optional[dict] = None) -> dict:
+async def approve_reject_attestation_account_details(attid: Optional[Any] = None, verifier: Optional[Any] = None, users: Optional[Any] = None, accounts: Optional[Any] = None, entitlements: Optional[Any] = None, comments: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API can be used to approve or reject accounts or entitlements for a user manager attestation.
 

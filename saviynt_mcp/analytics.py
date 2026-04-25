@@ -11,7 +11,7 @@ from saviynt_mcp.auth import get_token, _url, _headers
 mcp = FastMCP("saviynt-analytics")
 
 @mcp.tool()
-async def fetch_list_of_analytics(application: Optional[Any] = "System1", category: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
+async def fetch_list_of_analytics(application: Optional[Any] = None, category: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This operation fetches a list of Analytic Controls by `Category` or `Application` ("EndpointName"). 
 
@@ -64,7 +64,7 @@ Mandatory params:
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def run_analytics_controls(jobgroup: Optional[Any] = "Analytics", jobname: Optional[Any] = "AnalyticsJob", analyticscategories: Optional[Any] = "###ALL###", extra: Optional[dict] = None) -> dict:
+async def run_analytics_controls(jobgroup: Optional[Any] = None, jobname: Optional[Any] = None, analyticscategories: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API is used to run analytics job.
 
@@ -95,7 +95,7 @@ Optional
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def fetch_runtime_controls_data(analyticsid: Optional[Any] = "82", max: Optional[Any] = "10", offset: Optional[Any] = "0", loggedinuser: Optional[Any] = "admin", attributes: Optional[Any] = {'manager': '4', 'username': 'johndoe'}, extra: Optional[dict] = None) -> dict:
+async def fetch_runtime_controls_data(analyticsid: Optional[Any] = None, max: Optional[Any] = None, offset: Optional[Any] = None, loggedinuser: Optional[Any] = None, attributes: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API is used to fetch runtime analytics data from SSM.
 
@@ -125,7 +125,7 @@ Mandatory params:
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def fetch_runtime_controls_data_v2(requestor: Optional[Any] = "admin", analyticsname: Optional[Any] = "Direct Reports Runtime1", analyticsid: Optional[Any] = "121601", attributes: Optional[Any] = {'statuskey': '0'}, max: Optional[Any] = "10", offset: Optional[Any] = "15", extra: Optional[dict] = None) -> dict:
+async def fetch_runtime_controls_data_v2(requestor: Optional[Any] = None, analyticsname: Optional[Any] = None, analyticsid: Optional[Any] = None, attributes: Optional[Any] = None, max: Optional[Any] = None, offset: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API is used to fetch runtime analytics data from ES.
 
@@ -155,7 +155,7 @@ Mandatory params:
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def fetch_list_of_analytics_es(searchcriteria: Optional[Any] = {'analyticsid': '9', 'risk': 'Medium', 'category': 'Usage', 'status': 'Active', 'analyticsname': 'testESQuery', 'owner': 'awsadmin', 'usergroup': 'BusinessOwner', 'tags': 'Tagname', 'description': 'desc', 'recommendations': 'comm'}, max: Optional[Any] = "1", offset: Optional[Any] = "0", loggedinuser: Optional[Any] = "admin", extra: Optional[dict] = None) -> dict:
+async def fetch_list_of_analytics_es(searchcriteria: Optional[Any] = None, max: Optional[Any] = None, offset: Optional[Any] = None, loggedinuser: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This method fetches a list of Analytic Controls in Elastic and support the usage of GET and POST methods.
 
@@ -184,7 +184,7 @@ Optional params:
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def fetch_analytics_details_es(analyticsid: Optional[Any] = "4222", max: Optional[Any] = "100", offset: Optional[Any] = "0", loggedinuser: Optional[Any] = "admin", extra: Optional[dict] = None) -> dict:
+async def fetch_analytics_details_es(analyticsid: Optional[Any] = None, max: Optional[Any] = None, offset: Optional[Any] = None, loggedinuser: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This web service API is used to fetch the details of analytics controls ES, includes the Offset value in the response, and supports the usage of GET and POST methods.
 
@@ -209,7 +209,7 @@ It is recommended to use the POS
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def run_analytics_controls_es(jobgroup: Optional[Any] = "Analytics", jobname: Optional[Any] = "AnalyticsESJob", analyticsid: Optional[Any] = "6", extra: Optional[dict] = None) -> dict:
+async def run_analytics_controls_es(jobgroup: Optional[Any] = None, jobname: Optional[Any] = None, analyticsid: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API is used to run analytics ES job.
 
@@ -238,7 +238,7 @@ Mandatory params:
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def fetch_control_attributes(analyticstype: Optional[Any] = "DB", id: Optional[Any] = "61", offset: Optional[Any] = "0", max: Optional[Any] = "1", extra: Optional[dict] = None) -> dict:
+async def fetch_control_attributes(analyticstype: Optional[Any] = None, id: Optional[Any] = None, offset: Optional[Any] = None, max: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API is used for fetching the details of dynamic attributes associated with an analytics control. This can be used for both Elasticsearch and Database analytics.
 
@@ -263,7 +263,7 @@ The `Authorization` must have `Be
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def fetch_control_details_es(analyticsid: Optional[Any] = "18", offset: Optional[Any] = "990", max: Optional[Any] = "600", extra: Optional[dict] = None) -> dict:
+async def fetch_control_details_es(analyticsid: Optional[Any] = None, offset: Optional[Any] = None, max: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This API performs the action specified under the `Default_Action_For_Analytics` parameter and retrieves records starting from the offset.
 

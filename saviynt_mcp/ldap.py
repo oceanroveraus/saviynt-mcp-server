@@ -11,7 +11,7 @@ from saviynt_mcp.auth import get_token, _url, _headers
 mcp = FastMCP("saviynt-ldap")
 
 @mcp.tool()
-async def create_user_1(email: Optional[Any] = "john.doe@saviynt.com", password: Optional[Any] = "Password1", lastname: Optional[Any] = "Doe", firstname: Optional[Any] = "John", securityquestionone: Optional[Any] = "What is your pet name?", securityanswerone: Optional[Any] = "Tommy", securityquestiontwo: Optional[Any] = "What is your place of birth?", securityanswertwo: Optional[Any] = "Los Angeles", securityquestionthree: Optional[Any] = "What is your favorite color?", securityanswerthree: Optional[Any] = "Orange", multivaluesecurityattributes: Optional[Any] = ['MV1', 'MV2', 'Mv3'], extra: Optional[dict] = None) -> dict:
+async def create_user_1(email: Optional[Any] = None, password: Optional[Any] = None, lastname: Optional[Any] = None, firstname: Optional[Any] = None, securityquestionone: Optional[Any] = None, securityanswerone: Optional[Any] = None, securityquestiontwo: Optional[Any] = None, securityanswertwo: Optional[Any] = None, securityquestionthree: Optional[Any] = None, securityanswerthree: Optional[Any] = None, multivaluesecurityattributes: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This method create user in LDAP via SSM
 
@@ -99,7 +99,7 @@ OR
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def validate_user_security_answers_1(propertytosearch: Optional[Any] = "email", email: Optional[Any] = "john.doe@saviynt.com", answers: Optional[Any] = [{'question': 'What is your pet name?', 'answer': 'Tommy'}, {'question': 'What is your place of birth?', 'answer': 'Los Angeles'}, {'question': 'What is your favorite color?', 'answer': 'Orange'}], extra: Optional[dict] = None) -> dict:
+async def validate_user_security_answers_1(propertytosearch: Optional[Any] = None, email: Optional[Any] = None, answers: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This method is used to validate the security answers of user from LDAP via SSM
 
@@ -127,7 +127,7 @@ Mandatory params:
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def update_user_1(propertytosearch: Optional[Any] = "email", email: Optional[Any] = "john.doe@saviynt.com", firstname: Optional[Any] = "John-upd", extra: Optional[dict] = None) -> dict:
+async def update_user_1(propertytosearch: Optional[Any] = None, email: Optional[Any] = None, firstname: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This method update user in LDAP via SSM
 
@@ -155,7 +155,7 @@ Mandatory params:
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def change_password(propertytosearch: Optional[Any] = "email", email: Optional[Any] = "john.doe@saviynt.com", password: Optional[Any] = "Password1upd", extra: Optional[dict] = None) -> dict:
+async def change_password(propertytosearch: Optional[Any] = None, email: Optional[Any] = None, password: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This method change password for user in LDAP via SSM
 
@@ -185,7 +185,7 @@ OR
         return {"status_code": resp.status_code, "text": resp.text}
 
 @mcp.tool()
-async def authenticate_user_1(propertytosearch: Optional[Any] = "email", email: Optional[Any] = "john.doe@saviynt.com", password: Optional[Any] = "Password1upd", extra: Optional[dict] = None) -> dict:
+async def authenticate_user_1(propertytosearch: Optional[Any] = None, email: Optional[Any] = None, password: Optional[Any] = None, extra: Optional[dict] = None) -> dict:
     """
     This method will authenticate user in LDAP via SSM.
 
