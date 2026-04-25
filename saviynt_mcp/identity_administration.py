@@ -379,7 +379,7 @@ async def get_flat_response_entitlement_details_for_user(
     This API will return only the entitlement
 
         Folder: 2.0 Identity Administration/Users
-        Method: GET /ECM/{path}/getEntDetailsforUsers
+        Method: GET /ECM/{path}/v5/getEntDetailsforUsers
         Body fields: username, entitlementType, entitlement_value, endpoint, accountQuery, userQuery, offset, max, entQuery, accEntQuery
     """
     access_token = await get_token()
@@ -408,7 +408,7 @@ async def get_flat_response_entitlement_details_for_user(
         payload.update(extra)
     async with httpx.AsyncClient(timeout=30) as client:
         resp = await client.get(
-            _url("/ECM/{path}/getEntDetailsforUsers"), headers=_headers(access_token)
+            _url("/ECM/{path}/v5/getEntDetailsforUsers"), headers=_headers(access_token)
         )
     try:
         return resp.json()
@@ -434,7 +434,7 @@ async def get_flat_response_role_details_for_user(
     This API will return only the entitlement attributes which are not
 
         Folder: 2.0 Identity Administration/Users
-        Method: GET /ECM/{path}/getRoleDetailsforUsers
+        Method: GET /ECM/{path}/v5/getRoleDetailsforUsers
         Body fields: username, userQuery, roleQuery, roleUserAccQuery, rolename, max, offset, roletype
     """
     access_token = await get_token()
@@ -459,7 +459,7 @@ async def get_flat_response_role_details_for_user(
         payload.update(extra)
     async with httpx.AsyncClient(timeout=30) as client:
         resp = await client.get(
-            _url("/ECM/{path}/getRoleDetailsforUsers"), headers=_headers(access_token)
+            _url("/ECM/{path}/v5/getRoleDetailsforUsers"), headers=_headers(access_token)
         )
     try:
         return resp.json()
